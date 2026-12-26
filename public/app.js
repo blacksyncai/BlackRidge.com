@@ -1,46 +1,72 @@
-const $ = s => document.querySelector(s)
-const dialog = $('dialog'), form = $('#request'), menu = $('#menu')
-function toggle(open) {
-  menu.setAttribute('aria-expanded',open)
-  $('#links').classList.toggle('visible',open)
-}
-menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
-$('nav').onclick = () => toggle(false)
-function begin(kind) {
-  toggle(false)
-  form.hidden = false
-  form.dataset.kind = kind
-  $('#status').textContent = ''
-  $('#title').textContent = kind === 'cash' ? 'Get your cash offer' : 'Find a local agent'
-  form.elements.address.value = $('#street').value.trim()
-  dialog.showModal()
-  form.elements.address.focus()
-}
-$('#start').onsubmit = e => { e.preventDefault(); begin('cash') }
-document.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
-  toggle(false)
-  $('#street').focus()
-  $('#street').scrollIntoView({block:'center'})
-})
-$('#refer').onclick = () => begin('agent')
-$('#close').onclick = () => dialog.close()
-form.onsubmit = async e => {
-  e.preventDefault()
-  const button = form.querySelector('button')
-  button.disabled = true
-  $('#status').textContent = 'Submitting…'
-  try {
-    const response = await fetch('/requests', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({...Object.fromEntries(new FormData(form)), kind:form.dataset.kind})
+(function () {
+  'use strict'
+
+  var menu = document.getElementById('menu')
+  var links = document.getElementById('links')
+
+  function toggle(open) {
+    if (!menu || !links) return
+    menu.setAttribute('aria-expanded', String(open))
+    links.classList.toggle('visible', open)
+  }
+
+  if (menu) {
+    menu.addEventListener('click', function () {
+      toggle(menu.getAttribute('aria-expanded') !== 'true')
     })
-    if (!response.ok) throw Error()
-    form.hidden = true
-    form.reset()
-    $('#start').reset()
-    $('#title').textContent = 'Request received'
-    $('#status').textContent = 'Thank you. We’ll follow up by email.'
-  } catch {
-    $('#status').textContent = 'We couldn’t save your request. Check your details and try again.'
-  } finally { button.disabled = false }
-}
+  }
+  if (links) {
+    links.addEventListener('click', function () { toggle(false) })
+  }
+
+  function pageMeta(form) {
+    return {
+      city: form.dataset.city || '',
+      state: form.dataset.state || '',
+      source: form.dataset.source || location.pathname,
+      address: form.querySelector('input') ? form.querySelector('input').value.trim() : ''
+    }
+  }
+
+  function lead(options) {
+    toggle(false)
+    if (!window.BlackRidge || !window.BlackRidge.startLead) return
+    window.BlackRidge.startLead(options)
+  }
+
+  document.addEventListener('click', function (event) {
+    var trigger = event.target.closest('[data-lead]')
+    if (!trigger) return
+    event.preventDefault()
+    var form = trigger.form || document.getElementById('start')
+    lead({ returnFocus: trigger, source: form ? pageMeta(form).source : location.pathname })
+  })
+
+  Array.prototype.forEach.call(document.querySelectorAll('#start'), function (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault()
+      var meta = pageMeta(form)
+      if (!meta.address || meta.address.length < 4) {
+        var input = form.querySelector('input')
+        if (input) {
+          input.focus()
+          input.reportValidity()
+        }
+        return
+      }
+      lead({ address: meta.address, city: meta.city, state: meta.state, source: meta.source })
+    })
+  })
+
+  var refer = document.getElementById('refer')
+  if (refer) {
+    refer.addEventListener('click', function () {
+      lead({ kind: 'agent', returnFocus: refer })
+    })
+  }
+
+  if (location.hash === '#offer' && window.BlackRidge) {
+    history.replaceState(null, '')
+    lead({ source: location.pathname })
+  }
+})()
