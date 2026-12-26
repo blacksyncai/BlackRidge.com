@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlackRidge | Sell your house for cash</title>
+<link rel="preload" as="font" href="dm.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="#" aria-label="BlackRidge home"><svg viewBox="0 0 54 36" fill="currentColor"><path d="M0 33 21 2l6 9-15 22zm17 0L35 6l19 27H42l-7-11-7 11z"/></svg>BlackRidge</a>
+<nav id="links"><a href="#how">How it works</a><a href="#why">Why BlackRidge</a><a href="#agents">Realtor network</a><a href="#faq">FAQs</a></nav>
+<button class="dark" data-start>Get my offer <span>→</span></button>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button>
+</header>
+<main>
+<section class="hero">
+<h1>Skip the hassle.<br>Skip the <em>fees.<svg viewBox="0 0 240 23" preserveAspectRatio="none"><path d="M3 15 Q89 -6 236 7 Q241 9 232 11 Q104 10 6 23Z" fill="#adf440"/></svg></em></h1>
+<p>Sell your house as-is for cash. No repairs, no agent commissions. Get your offer within <strong>24–48 hours.</strong></p>
+<form id="start">
+<svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+<input id="street" aria-label="Property address" placeholder="Enter your property address" autocomplete="street-address" required minlength="5" maxlength="220" pattern=".*\S.*">
+<button class="offer"><span>Get my offer <b>→</b></span><small>Within 24–48 hours</small></button>
+</form>
+<div class="note"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5Z M8.5 12l2.5 2.5 5-5"/></svg>Free, with no obligation to accept</div>
+</section>
+<section id="why">
+<div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M10 22 22 10"/><circle cx="11.5" cy="11.5" r="2.3"/><circle cx="20.5" cy="20.5" r="2.3"/></svg>No agent fees</div>
+<div><svg viewBox="0 0 32 32"><path d="M2 15 16 3l14 12M6 12v16h20V12M13 28V18h6v10"/></svg>Sell as-is</div>
+<div><svg viewBox="0 0 32 32"><path d="M18 2 5 18h10l-1 12 13-17H17Z"/></svg>Fast cash offer</div>
+<div><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="23" rx="4"/><path d="M10 3v6m12-6v6M4 13h24M11 21l3 3 7-7"/></svg>Pick your closing date</div>
+</section>
+<section id="how" class="block">
+<h2>How it works</h2>
+<div class="steps">
+<article><i>1</i><h3>Tell us about your house</h3>Start with your address and contact details. We’ll reach out to learn about the property and when you’d like to move.</article>
+<article><i>2</i><h3>Review your cash offer</h3>We look at nearby sales and any repairs the house needs. You’ll get an offer within 24–48 hours and decide if it works for you.</article>
+<article><i>3</i><h3>Choose your closing date</h3>Accept the offer and choose a date that fits your move. We’ll coordinate the paperwork and you’ll get paid at closing.</article>
+</div>
+<button class="dark" data-start>Get my offer →</button>
+</section>
+<section id="agents" class="block"><h2>Prefer to list?</h2><p>If you have time for showings and want to test the market, we can introduce you to a top local real estate agent.</p><button id="refer">Connect with a local agent →</button></section>
+<section id="faq" class="block"><h2>Common questions</h2>
+<details><summary>Do I need to fix anything first?</summary>Leave the repairs to us. We consider the current condition of your house when we put together the offer.</details>
+<details><summary>Will I pay an agent commission?</summary>BlackRidge charges no agent commission when you sell directly to us. If you already have a listing agreement, check its terms. If you choose to list through our network, discuss fees with your agent before signing.</details>
+<details><summary>What if I’m still deciding?</summary>You can review the offer, ask questions or decline for free. Requesting an offer doesn’t commit you to selling.</details>
+<details><summary>How soon will I get an offer?</summary>Expect your cash offer within 24–48 hours. The closing date is separate and depends on your schedule and the title work.</details>
+</section>
+</main>
+<footer>© BlackRidge <a href="#">Back to top ↑</a></footer>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Close">×</button><h2 id="title"></h2>
+<form id="request">
+<label>Full property address, including city and state<input name="address" required minlength="5" maxlength="220" autocomplete="street-address"></label>
+<label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+<p>By submitting, you agree that BlackRidge may email you about this request.</p>
+<button class="dark">Submit request →</button>
+</form><p id="status" role="status"></p>
+</dialog>
+<script src="app.js"></script>
+</body></html>

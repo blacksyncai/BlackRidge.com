@@ -1,0 +1,110 @@
+@font-face{font-family:DM;src:url(dm.woff2)}
+*{box-sizing:border-box}
+:root{--green:#b6fa54;--ink:#101d18;--pad:max(6.5vw,(100vw - 1440px)/2)}
+body{margin:0;font:500 16px/1.5 DM,Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit;color:inherit;border:0;background:none;min-width:0}
+a{color:inherit;text-decoration:none}
+button,summary{cursor:pointer}
+button{font-weight:700;transition:.25s}
+header,footer,nav,.brand,#start,.note,#why,#why div{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:0 var(--pad);height:86px;position:relative;z-index:3}
+.brand{font-weight:800;font-size:28px;letter-spacing:-1.6px;gap:8px}
+.brand svg{width:45px}
+nav{gap:3vw;font-size:15px;font-weight:600}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.dark,#refer{background:var(--ink);color:white;padding:13px 24px;border-radius:40px}
+.dark span{margin-left:8px;color:var(--green)}
+.dark:hover,#refer{background:var(--green);color:var(--ink)}
+.dark:hover span{color:inherit}
+#menu{display:none}
+.hero{padding:clamp(80px,7.6vw,138px) var(--pad);background:linear-gradient(90deg,#f6faf7fa 0%,#f6faf7ee 22%,#f6faf7bd 36%,transparent 57%),url(home.webp) center/cover}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(68px,6.55vw,110px);line-height:1.01;letter-spacing:-.073em;font-weight:750}
+em{position:relative;font-style:normal;white-space:nowrap}
+em svg{position:absolute;width:102%;left:0;height:.19em;bottom:.015em}
+.hero p{font-size:clamp(19px,1.55vw,25px);max-width:23em;line-height:1.48;letter-spacing:-.025em;margin:32px 0;font-weight:450}
+#start{background:white;width:min(46vw,650px);padding:8px 8px 8px 23px;gap:12px;border-radius:18px;box-shadow:0 6px 30px #20341a1c,0 0 0 1px #142e1914;position:relative}
+#start:focus-within{box-shadow:0 0 0 2px #426c25}
+#start input{flex:1;outline:none;height:50px}
+svg:not(.brand svg,em svg){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:24px}
+.offer{position:relative;padding:0}
+.offer span,.offer small{display:flex;align-items:center;justify-content:center;background:var(--green);border-radius:12px;transition:.25s}
+.offer span{height:58px;padding:0 24px;gap:18px;font-size:17px;position:relative;z-index:1}
+.offer b{font-size:25px;font-weight:500}
+.offer small{position:absolute;inset:auto 4px 0;background:var(--ink);color:white;padding:14px 0 7px;font-size:13px}
+.offer:is(:hover,:focus-visible) small{transform:translateY(80%)}
+.offer:is(:hover,:focus-visible) span{background:#aafb2d}
+.offer span:before,.offer span:after{content:'';position:absolute;width:7px;height:7px;opacity:0;transition:.2s}
+.offer span:before{top:6px;left:6px;border-left:2px solid;border-top:2px solid}
+.offer span:after{bottom:6px;right:6px;border-right:2px solid;border-bottom:2px solid}
+.offer:is(:hover,:focus-visible) span:before,.offer:is(:hover,:focus-visible) span:after{opacity:1}
+.note{gap:7px;margin:18px 0 0 5px;font-size:14px}
+.note svg{max-width:18px}
+#why{padding:48px var(--pad);justify-content:space-between;gap:24px}
+#why div{gap:15px;font-weight:650;font-size:clamp(16px,1.38vw,23px);letter-spacing:-.03em}
+#why div svg{width:52px;background:#edffd5;padding:10px;border-radius:50%}
+#why div+div{border-left:1px solid #dde2db;padding-left:4vw}
+.block{padding:90px var(--pad)}
+h2{font-size:clamp(38px,4.2vw,75px);line-height:1.1;letter-spacing:-.06em}
+#how{text-align:center;background:#f6f8f4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6vw;margin:50px auto;max-width:1330px}
+article,details{color:#49574f;font-weight:450;line-height:1.7}
+i{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--green);border-radius:50%;font:700 18px DM;color:var(--ink)}
+h3,summary{font-size:22px;letter-spacing:-.04em;color:var(--ink);margin:18px 0 8px;font-weight:700}
+#agents,footer{background:var(--ink);color:white}
+#agents p{font-size:20px;margin:22px 0;max-width:560px}
+#refer:hover{background:white}
+#faq{max-width:980px;padding-inline:6%;margin:auto}
+#faq h2{margin-bottom:35px}
+details{border-bottom:1px solid #ddd;padding-bottom:18px}
+summary{list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+dialog{border:0;border-radius:24px;padding:40px;width:min(94%,490px);color:inherit}
+dialog::backdrop{background:#06160999}
+dialog h2{font-size:36px;margin:15px 0}
+#close{position:absolute;right:14px;top:6px;font-size:28px}
+dialog input{display:block;border:1px solid #abb5ae;border-radius:8px;padding:10px;width:100%;margin:6px 0 16px}
+dialog p{font-size:14px;margin:14px 0}
+@media(max-width:1100px){
+:root{--pad:4vw}
+nav{gap:2vw}
+#why div+div{padding-left:2vw}
+#start{width:520px}
+.hero{background-position:41% center}
+}
+@media(max-width:940px){
+header{height:72px;gap:14px}
+nav{display:none}
+nav.visible{display:grid;position:absolute;top:100%;left:0;right:0;background:white;padding:24px;gap:20px}
+#menu{display:block;font-size:22px}
+header .dark{margin-left:auto}
+#why{display:grid;grid-template-columns:1fr 1fr}
+#why div+div{padding:0;border:none}
+.hero{background-position:30% center}
+.steps{grid-template-columns:1fr;max-width:430px}
+}
+@media(max-width:740px){
+:root{--pad:5vw}
+.brand{font-size:21px;gap:4px;letter-spacing:-1px}
+.brand svg{width:32px}
+header{gap:6px;height:66px}
+header .dark{font-size:13px;padding:10px 14px}
+header span{display:none}
+.hero{text-align:center;padding:44px var(--pad) min(70vw,380px);background:linear-gradient(#f3f9fa 0%,#f3f9fa calc(100% - min(70vw,380px)),transparent calc(100% - min(49vw,270px))),url(home.webp) 90% bottom/auto min(73vw,400px) no-repeat}
+h1{font-size:min(12vw,74px)}
+.hero p{font-size:17px;margin:22px auto}
+#start{width:100%;max-width:500px;margin:auto;padding:7px;display:grid;grid-template-columns:34px 1fr;gap:4px}
+#start svg{margin-left:8px}
+.offer{grid-column:1/-1}
+.offer span{height:52px}
+.note{justify-content:center;margin:16px 0 0;font-size:13px}
+#start:has(.offer:is(:hover,:focus-visible))+.note{opacity:0}
+#why{gap:20px 10px;padding-block:28px}
+#why div{font-size:14px;gap:8px;line-height:1.2}
+#why div svg{width:37px;padding:7px;flex:none}
+.block{padding-block:56px}
+summary{font-size:19px}
+dialog{padding:26px}
+}
+strong{white-space:nowrap}
