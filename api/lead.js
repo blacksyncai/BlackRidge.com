@@ -107,8 +107,15 @@ function toWeb3Forms(lead) {
 }
 
 module.exports = async function handler(req, res) {
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY
+  const webhookUrl = process.env.LEAD_WEBHOOK_URL
+  // Check configuration without creating a lead or contacting a provider.
+  if (req.method === 'HEAD') {
+    res.setHeader('Cache-Control', 'no-store')
+    return res.status(web3formsKey || webhookUrl ? 204 : 503).end()
+  }
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST')
+    res.setHeader('Allow', 'POST, HEAD')
     return res.status(405).json({ ok: false, error: 'method not allowed' })
   }
 
@@ -127,8 +134,6 @@ module.exports = async function handler(req, res) {
   const problem = validate(lead)
   if (problem) return res.status(400).json({ ok: false, error: problem })
 
-  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY
-  const webhookUrl = process.env.LEAD_WEBHOOK_URL
   if (!web3formsKey && !webhookUrl) {
     console.error('lead: no WEB3FORMS_ACCESS_KEY or LEAD_WEBHOOK_URL configured')
     return res.status(503).json({ ok: false, error: 'lead delivery is not configured' })

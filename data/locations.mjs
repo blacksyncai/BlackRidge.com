@@ -1,5 +1,5 @@
 export const SITE = {
-  url: 'https://blackridgecom.vercel.app',
+  url: 'https://www.blackridge.group',
   name: 'BlackRidge',
   tagline: 'Sell your house as-is for cash',
   offerWindow: '24–48 hours'

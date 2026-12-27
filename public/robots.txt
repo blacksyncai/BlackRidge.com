@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blackridgecom.vercel.app/sitemap.xml
+Sitemap: https://www.blackridge.group/sitemap.xml

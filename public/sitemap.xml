@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blackridgecom.vercel.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/locations/</loc><priority>0.7</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/detroit/</loc><priority>0.8</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/grand-rapids/</loc><priority>0.8</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/ohio/</loc><priority>0.9</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/ohio/cleveland/</loc><priority>0.8</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/ohio/columbus/</loc><priority>0.8</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/ohio/cincinnati/</loc><priority>0.8</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/ohio/toledo/</loc><priority>0.8</priority></url>
-  <url><loc>https://blackridgecom.vercel.app/ohio/dayton/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.blackridge.group/locations/</loc><priority>0.7</priority></url>
+  <url><loc>https://www.blackridge.group/detroit/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/grand-rapids/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/ohio/</loc><priority>0.9</priority></url>
+  <url><loc>https://www.blackridge.group/ohio/cleveland/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/ohio/columbus/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/ohio/cincinnati/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/ohio/toledo/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.blackridge.group/ohio/dayton/</loc><priority>0.8</priority></url>
 </urlset>
